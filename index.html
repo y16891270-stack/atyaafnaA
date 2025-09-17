@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أطياف - متجر الآيس كريم العربي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --royal-blue: #2c3eaa;
+            --golden-yellow: #ffc107;
+            --white: #ffffff;
+            --light-bg: #f8f9fa;
+            --dark-bg: #1a2238;
+            --dark-card: #24305e;
+            --dark-text: #e9e9e9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--royal-blue) 0%, #1a237e 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+            color: var(--golden-yellow);
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--golden-yellow), #ffb700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--golden-yellow);
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background-color: var(--golden-yellow);
+            color: var(--royal-blue);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+        
+        /* Cart Popup */
+        .cart-popup {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 350px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            padding: 20px;
+            display: none;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .dark-mode .cart-popup {
+            background: var(--dark-card);
+            color: var(--dark-text);
+        }
+        
+        .cart-popup.active {
+            display: block;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .dark-mode .cart-header {
+            border-bottom: 1px solid #444;
+        }
+        
+        .cart-header h3 {
+            color: var(--royal-blue);
+        }
+        
+        .dark-mode .cart-header h3 {
+            color: var(--golden-yellow);
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .cart-items {
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .dark-mode .cart-item {
+            border-bottom: 1px solid #444;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: bold;
+            color: var(--royal-blue);
+        }
+        
+        .dark-mode .cart-item-name {
+            color: var(--golden-yellow);
+        }
+        
+        .cart-item-price {
+            color: var(--royal-blue);
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .dark-mode .quantity-btn {
+            background: #444;
+            color: var(--dark-text);
+        }
+        
+        .remove-item {
+            color: #ff4757;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-top: 2px solid #eee;
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--royal-blue);
+        }
+        
+        .dark-mode .cart-total {
+            border-top: 2px solid #444;
+            color: var(--golden-yellow);
+        }
+        
+        .cart-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .checkout-btn {
+            background: linear-gradient(45deg, var(--royal-blue), #1a237e);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background: linear-gradient(45deg, #1a237e, var(--royal-blue));
+        }
+        
+        .continue-shopping {
+            background: #f0f0f0;
+            color: var(--royal-blue);
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .dark-mode .continue-shopping {
+            background: #444;
+            color: var(--dark-text);
+        }
+        
+        /* Checkout Page */
+        .checkout-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .dark-mode .checkout-container {
+            background: var(--dark-card);
+            color: var(--dark-text);
+        }
+        
+        .checkout-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--royal-blue);
+        }
+        
+        .dark-mode .checkout-title {
+            color: var(--golden-yellow);
+        }
+        
+        .checkout-items {
+            margin-bottom: 30px;
+        }
+        
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .dark-mode .checkout-item {
+            border-bottom: 1px solid #444;
+        }
+        
+        .checkout-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-top: 2px solid #eee;
+            font-weight: bold;
+            font-size: 20px;
+            color: var(--royal-blue);
+            margin-bottom: 30px;
+        }
+        
+        .dark-mode .checkout-total {
+            border-top: 2px solid #444;
+            color: var(--golden-yellow);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--royal-blue);
+        }
+        
+        .dark-mode .form-group label {
+            color: var(--golden-yellow);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            background: var(--white);
+            color: #333;
+        }
+        
+        .dark-mode .form-group input,
+        .dark-mode .form-group textarea {
+            background: #2a2a2a;
+            border: 1px solid #444;
+            color: var(--dark-text);
+        }
+        
+        .submit-order {
+            background: linear-gradient(45deg, var(--golden-yellow), #ffb700);
+            color: var(--royal-blue);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .submit-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 170, 0.8), rgba(26, 35, 126, 0.8)), url('https://j.top4top.io/p_3542sm7oo1.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 40px;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--golden-yellow), #ffb700);
+            color: var(--royal-blue);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            box-shadow: 0 4px 15px rgba(255, 183, 0, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            color: var(--royal-blue);
+            font-size: 32px;
+            position: relative;
+        }
+        
+        .dark-mode .section-title {
+            color: var(--golden-yellow);
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--royal-blue), #1a237e);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .dark-mode .section-title:after {
+            background: linear-gradient(to right, var(--golden-yellow), #ffb700);
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid #eee;
+        }
+        
+        .dark-mode .product {
+            background: var(--dark-card);
+            border: 1px solid #444;
+        }
+        
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(44, 62, 170, 0.15);
+        }
+        
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .product:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product h3 {
+            color: var(--royal-blue);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .dark-mode .product h3 {
+            color: var(--golden-yellow);
+        }
+        
+        .product p {
+            color: #777;
+            margin-bottom: 15px;
+            font-size: 15px;
+            min-height: 45px;
+        }
+        
+        .dark-mode .product p {
+            color: #bbb;
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--royal-blue);
+            font-size: 20px;
+        }
+        
+        .dark-mode .price {
+            color: var(--golden-yellow);
+        }
+        
+        .add-to-cart {
+            background: var(--royal-blue);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background: #1a237e;
+            transform: scale(1.05);
+        }
+        
+        /* Size Selector */
+        .size-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .size-btn {
+            flex: 1;
+            padding: 8px 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #f9f9f9;
+            cursor: pointer;
+            text-align: center;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .dark-mode .size-btn {
+            background: #333;
+            border: 1px solid #555;
+            color: var(--dark-text);
+        }
+        
+        .size-btn.active {
+            background: var(--royal-blue);
+            color: white;
+            border-color: var(--royal-blue);
+        }
+        
+        /* Offers Section */
+        .offers {
+            background: linear-gradient(135deg, var(--golden-yellow) 0%, #ffb700 100%);
+            padding: 40px 20px;
+            text-align: center;
+            margin: 40px 0;
+            border-radius: 15px;
+            color: var(--royal-blue);
+        }
+        
+        .offers h2 {
+            margin-bottom: 20px;
+            font-size: 30px;
+        }
+        
+        .offers p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--royal-blue) 0%, #1a237e 100%);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--golden-yellow);
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--golden-yellow);
+        }
+        
+        .footer-section p, .footer-section a {
+            margin-bottom: 10px;
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--golden-yellow);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-icons a {
+            font-size: 20px;
+            color: white;
+        }
+        
+        .social-icons a:hover {
+            color: var(--golden-yellow);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .cart-popup {
+                width: 300px;
+                right: 10px;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .size-selector {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .cart-popup {
+                width: 280px;
+                right: 5px;
+            }
+            
+            .hero {
+                padding: 50px 15px;
+            }
+            
+            .hero h2 {
+                font-size: 28px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--royal-blue);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+            animation: fadeIn 0.5s, fadeOut 0.5s 2.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-ice-cream"></i>
+                <h1>أطياف - Atiaf</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#products">منتجاتنا</a></li>
+                    <li><a href="#offers">العروض</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                    <li>
+                        <div class="cart-icon" id="cartIcon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </div>
+                    </li>
+                    <li>
+                        <button class="theme-toggle" id="themeToggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">تمت إضافة المنتج إلى السلة</div>
+
+    <!-- Cart Popup -->
+    <div class="cart-popup" id="cartPopup">
+        <div class="cart-header">
+            <h3>سلة التسوق</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        <div class="cart-total">
+            <span>المجموع:</span>
+            <span id="cartTotal">0.00 دينار</span>
+        </div>
+        <div class="cart-buttons">
+            <button class="checkout-btn" id="checkoutBtn">إتمام الشراء</button>
+            <button class="continue-shopping" id="continueShopping">مواصلة التسوق</button>
+        </div>
+    </div>
+
+    <!-- Checkout Page (initially hidden) -->
+    <div class="checkout-container" id="checkoutPage">
+        <h2 class="checkout-title">إكمال الطلب</h2>
+        
+        <div class="checkout-items" id="checkoutItems">
+            <!-- Checkout items will be added here dynamically -->
+        </div>
+        
+        <div class="checkout-total">
+            <span>المجموع الكلي:</span>
+            <span id="checkoutTotal">0.00 دينار</span>
+        </div>
+        
+        <form id="checkoutForm">
+            <div class="form-group">
+                <label for="name">الاسم الكامل:</label>
+                <input type="text" id="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">رقم الهاتف:</label>
+                <input type="tel" id="phone" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="address">العنوان:</label>
+                <textarea id="address" rows="3" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="notes">ملاحظات (اختياري):</label>
+                <textarea id="notes" rows="2"></textarea>
+            </div>
+            
+            <button type="submit" class="submit-order">تأكيد الطلب عبر الواتساب</button>
+        </form>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>أطياف - لمذاق لا يُنسى</h2>
+            <p>استمتع بألذ نكهات الآيس كريم العربي المصنوع بأيدٍ خبيرة وبأجود المكونات الطبيعية</p>
+            <a href="#products" class="btn">استعرض المنتجات</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="container" id="products">
+        <h2 class="section-title">منتجاتنا المميزة</h2>
+        <div class="products">
+            <!-- Arabic Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://j.top4top.io/p_3540id14y1.jpg" alt="آيس كريم عربي" id="arabic-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم عربي</h3>
+                    <p>آيس كريم عربي أصيل بنكهة الفستق الحلبي والمستكة</p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://i.top4top.io/p_3538ayvez3.jpg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="5.00" data-img="https://i.top4top.io/p_3539uyapn1.jpg">لتر - 850 غرام (5.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="12.00" data-img="https://j.top4top.io/p_3540id14y1.jpg">جاط - 3 كيلو (12.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">12.00 دينار</span>
+                        <button class="add-to-cart" data-id="arabic-regular-gat" data-name="آيس كريم عربي (جاط)" data-price="12.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+            <!-- Cheesecake Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://b.top4top.io/p_35405fwq11.jpg" alt="آيس كريم تشيز كيك" id="cheesecake-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم تشيز كيك</h3>
+                    <p>مزيج رائع من نكهة التشيز كيك مع حموضة التوت وقرمشة البسكوت</p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://l.top4top.io/p_3538orcnh4.jpg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="5.00" data-img="https://i.top4top.io/p_3540ixhnw1.jpg">لتر - 850 غرام (5.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="12.00" data-img="https://h.top4top.io/p_3547dit5i1.jpg">جاط - 3 كيلو (12.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">12.00 دينار</span>
+                        <button class="add-to-cart" data-id="cheesecake-gat" data-name="آيس كريم تشيز كيك (جاط)" data-price="12.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chocolate Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://b.top4top.io/p_3540q539o1.jpg" alt="آيس كريم شوكولاتة" id="chocolate-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم شوكولاتة  دبل</h3>
+                    <p>آيس كريم غني بنكهة الشوكولاتة وقطع الشوكولاتة اللذيذة</p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://i.top4top.io/p_3538s1x8b1.jpg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="6.00" data-img="https://i.top4top.io/p_3540jo2pc1.jpg">لتر - 850 غرام (6.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="14.00" data-img="https://b.top4top.io/p_3540q539o1.jpg">جاط - 3 كيلو (14.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">14.00 دينار</span>
+                        <button class="add-to-cart" data-id="chocolate-gat" data-name="آيس كريم شوكولاتة دبل (جاط)" data-price="14.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Krokan Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://b.top4top.io/p_35405qpui1.jpg" alt="آيس كريم كروكان" id="krokan-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم كروكان </h3>
+                    <p>آيس كريم بنكهه الكرمل مع قطع اللوز المحمص المغللف بالكراميل المقرمش</p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://c.top4top.io/p_35423v5u51.jpeg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="6.00" data-img="https://a.top4top.io/p_3540gu2o31.jpg">لتر - 850 غرام (6.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="14.00" data-img="https://b.top4top.io/p_35405qpui1.jpg">جاط - 3 كيلو (14.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">14.00 دينار</span>
+                        <button class="add-to-cart" data-id="krokan-gat" data-name="آيس كريم كروكان (جاط)" data-price="14.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- Snickers Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://g.top4top.io/p_3540egc8y1.jpg" alt="آيس كريم سنكرز" id="snickers-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم سنكرز </h3>
+                    <p>آيس كريم سنكرز الكريمي، مزيج غني من الشوكولاتة، الكراميل، الفول السوداني ونكهة التوفي المميزة</p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://b.top4top.io/p_35435wqdx1.jpeg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="5.00" data-img="https://c.top4top.io/p_3540kv9sa1.jpg">لتر - 850 غرام (5.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="12.00" data-img="https://g.top4top.io/p_3540egc8y1.jpg">جاط - 3 كيلو (12.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">12.00 دينار</span>
+                        <button class="add-to-cart" data-id="snickers-gat" data-name="آيس كريم سنكرز (جاط)" data-price="12.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- Kit Kat Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://b.top4top.io/p_3540r25x11.jpg" alt="آيس كريم كت كات" id="kitkat-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم كت كات</h3>
+                    <p>آيس كريم كريمي بطعم الشوكولاتة ، مضاف إليه قطع كيت كات مقرمشة مغطاة بالشوكولاتة</p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://f.top4top.io/p_35427visg1.jpeg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="6.00" data-img="https://i.top4top.io/p_3540jo2pc1.jpg">لتر - 850 غرام (6.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="14.00" data-img="https://b.top4top.io/p_3540r25x11.jpg">جاط - 3 كيلو (14.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">14.00 دينار</span>
+                        <button class="add-to-cart" data-id="kitkat-gat" data-name="آيس كريم كت كات (جاط)" data-price="14.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- French Vanilla Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://h.top4top.io/p_3542uf5dd1.jpg" alt="آيس كريم فانيلا فرنسية" id="frenchvanilla-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم فانيلا فرنسية</h3>
+                    <p>آيس كريم الفانيلا الفرنسية الكلاسيكي، بطعمه الكريمي الفاخر ونكهة الفانيلا الطبيعية الأصيلة</p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://h.top4top.io/p_35427tu9z1.jpeg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="6.00" data-img="https://d.top4top.io/p_3542t2oo61.jpeg">لتر - 850 غرام (6.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="14.00" data-img="https://h.top4top.io/p_3542uf5dd1.jpg">جاط - 3 كيلو (14.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">14.00 دينار</span>
+                        <button class="add-to-cart" data-id="frenchvanilla-gat" data-name="آيس كريم فانيلا فرنسية (جاط)" data-price="14.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+		   </div>
+		   <!-- Bubble Gum Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://g.top4top.io/p_3542nxei21.jpeg" alt="آيس كريم علكه" id="bubblegum-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم علكه </h3>
+                    <p>آيس كريم العلكة بطعمه الحلو والمنعش</p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://g.top4top.io/p_35420brid1.jpeg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="5.00" data-img="https://d.top4top.io/p_3542ogec31.jpg">لتر - 850 غرام (5.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="12.00" data-img="https://g.top4top.io/p_3542nxei21.jpeg">جاط - 3 كيلو (12.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">12.00 دينار</span>
+                        <button class="add-to-cart" data-id="bubblegum-gat" data-name="آيس كريم علكه (جاط)" data-price="12.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- Blackberry Ice Cream-->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://f.top4top.io/p_3542mm3961.jpg" alt="آيس كريم بلاك بيري" id="blackberry-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم بلاك بيري </h3>
+                    <p>آيس كريم بلاك بيري بالتوت، بطعمه المنعش ولمسته الفاكهية الغنية مع نكهة حمضية لذيذة</p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://k.top4top.io/p_3542xy3qy1.jpeg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="5.00" data-img="https://f.top4top.io/p_3542mm3961.jpg">لتر - 850 غرام (5.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="12.00" data-img="https://f.top4top.io/p_3542mm3961.jpg">جاط - 3 كيلو (12.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">12.00 دينار</span>
+                        <button class="add-to-cart" data-id="blackberry-gat" data-name="آيس كريم بلاك بيري (جاط)" data-price="12.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- Strawberry Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://j.top4top.io/p_3542rk6se1.jpg" alt="آيس كريم فراولة" id="strawberry-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم فراولة </h3>
+                    <p>آيس كريم الفراولة الكريمي، بطعمه الطبيعي المنعش </p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://d.top4top.io/p_3542tu3dw1.jpeg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="5.00" data-img="https://d.top4top.io/p_3542tu3dw1.jpeg">لتر - 850 غرام (5.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="12.00" data-img="https://j.top4top.io/p_3542rk6se1.jpg">جاط - 3 كيلو (12.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">12.00 دينار</span>
+                        <button class="add-to-cart" data-id="strawberry-gat" data-name="آيس كريم فراولة (جاط)" data-price="12.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- Mango Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://f.top4top.io/p_35420qwwd1.jpg" alt="آيس كريم مانجا" id="mango-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم مانجا </h3>
+                    <p>آيس كريم المانجا الطبيعي، بطعمه الغني والمنعش  </p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://c.top4top.io/p_3542arox41.jpeg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="5.00" data-img="https://j.top4top.io/p_3542ksyc01.jpeg">لتر - 850 غرام (5.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="12.00" data-img="https://f.top4top.io/p_35420qwwd1.jpg">جاط - 3 كيلو (12.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">12.00 دينار</span>
+                        <button class="add-to-cart" data-id="mango-gat" data-name="آيس كريم مانجا (جاط)" data-price="12.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- Lemon Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://h.top4top.io/p_35427x1bi1.jpg" alt="آيس كريم ليمون" id="lemon-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم ليمون </h3>
+                    <p>آيس كريم الليمون الطبيعي، بطعمه المنعش وحموضته الخفيفة   </p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://i.top4top.io/p_3542jf70y1.jpeg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="5.00" data-img="https://g.top4top.io/p_3542krw0x1.jpeg">لتر - 850 غرام (5.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="12.00" data-img="https://h.top4top.io/p_35427x1bi1.jpg">جاط - 3 كيلو (12.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">12.00 دينار</span>
+                        <button class="add-to-cart" data-id="lemon-gat" data-name="آيس كريم ليمون (جاط)" data-price="12.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- Lotus Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://a.top4top.io/p_3542krhrp1.jpg" alt="آيس كريم لوتس" id="lotus-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم لوتس </h3>
+                    <p>آيس كريم اللوتس الكريمي، بمزيج بسكويت اللوتس </p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://j.top4top.io/p_3542tcxef1.jpeg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="6.00" data-img="https://d.top4top.io/p_3542ka5591.jpeg">لتر - 850 غرام (6.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="14.00" data-img="https://a.top4top.io/p_3542krhrp1.jpg">جاط - 3 كيلو (14.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">14.00 دينار</span>
+                        <button class="add-to-cart" data-id="lotus-gat" data-name="آيس كريم لوتس (جاط)" data-price="14.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+			<!--Oreo Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://h.top4top.io/p_3542qe8781.jpg" alt="آيس كريم أوريو" id="oreo-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم أوريو </h3>
+                    <p>آيس كريم أوريو الكريمي، بمزيج بسكويت الأوريو </p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://j.top4top.io/p_3542xfyof1.jpeg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="6.00" data-img="https://b.top4top.io/p_35422jydq1.jpeg">لتر - 850 غرام (6.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="14.00" data-img="https://h.top4top.io/p_3542qe8781.jpg">جاط - 3 كيلو (14.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">14.00 دينار</span>
+                        <button class="add-to-cart" data-id="oreo-gat" data-name="آيس كريم أوريو (جاط)" data-price="14.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+			<!--Pistachio Ice Cream-->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://h.top4top.io/p_3542w9le61.jpeg" alt="آيس كريم فستق" id="pistachio-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم فستق </h3>
+                    <p>آيس كريم الفستق الكريمي، بطعمه الغني ونكهة الفستق الحلبي الطبيعية</p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://b.top4top.io/p_3542i31wn1.jpeg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="8.00" data-img="https://l.top4top.io/p_35422juhg1.jpeg">لتر - 850 غرام (8.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="20.00" data-img="https://h.top4top.io/p_3542w9le61.jpeg">جاط - 3 كيلو (20.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">20.00 دينار</span>
+                        <button class="add-to-cart" data-id="pistachio-gat" data-name="آيس كريم فستق (جاط)" data-price="20.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- Arabic Diet Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://j.top4top.io/p_3540id14y1.jpg" alt="آيس كريم عربي دايت" id="arabic-diet-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم عربي دايت</h3>
+                    <p>آيس كريم عربي دايت بطعم الفستق الحلبي والمستكة وسعرات أقل</p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn" data-size="سكوب" data-price="0.75" data-img="https://i.top4top.io/p_3538ayvez3.jpg">سكوب (0.75 دينار)</button>
+                        <button class="size-btn" data-size="لتر" data-price="7.00" data-img="https://i.top4top.io/p_3539uyapn1.jpg">لتر - 850 غرام (7.00 دينار)</button>
+                        <button class="size-btn active" data-size="جاط" data-price="16.00" data-img="https://j.top4top.io/p_3540id14y1.jpg">جاط - 3 كيلو (16.00 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">16.00 دينار</span>
+                        <button class="add-to-cart" data-id="arabic-diet-gat" data-name="آيس كريم عربي دايت (جاط)" data-price="16.00">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- mix  Ice Cream -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://k.top4top.io/p_3542dwgl91.jpeg" alt="آيس كريم مشكل" id="mix-img">
+                </div>
+                <div class="product-content">
+                    <h3>آيس كريم  مشكل </h3>
+                    <p>علبه مشكل من اختيارك تتسع ل6  كرات </p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn active" data-size="نص لتر مشكل" data-price="3.5" data-img="https://k.top4top.io/p_3542dwgl91.jpeg">نص لتر مشكل (3.50 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">3.50 دینار</span>
+                        <button class="add-to-cart" data-id="mix" data-name="آیس كريم مشكل" data-price="3.50">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			<!-- 10-con wafell -->
+            <div class="product">
+                <div class="product-img">
+                    <img src="https://i.top4top.io/p_3542hays61.jpeg" alt="بسكوت الوافل" id="waffle-img">
+                </div>
+                <div class="product-content">
+                    <h3>علبه بسكوت</h3>
+                    <p>علبة بسكوت الوافل (10) حبات وافل  </p>
+                    
+                    <div class="size-selector">
+                        <button class="size-btn active" data-size="علبه بسكوت" data-price="1.5" data-img="https://i.top4top.io/p_3542hays61.jpeg">علبه بسكوت (1.5 دينار)</button>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">1.5 دينار</span>
+                        <button class="add-to-cart" data-id="waffle" data-name="علبة بسكوت وافل" data-price="1.5">أضف إلى السلة</button>
+                    </div>
+                </div>
+            </div>
+			
+        </div>
+    </section> 
+	  
+    <!-- Offers Section -->
+    <section class="container" id="offers">
+        <h2 class="section-title">العروض الخاصة</h2>
+        <div class="offers">
+            <h2>عرض على أول طلب من خلال الموقع</h2>
+            <p>احصل على خصم 15% على أول طلب عبر الموقع باستخدام الكود: <strong>WHATSAPP15</strong></p>
+            <p>العرض ساري حتى نهاية الشهر</p>
+            <a href="https://wa.me/962792767680?text=أرغب بالاستفادة من العرض الخاص" class="btn">استفد من العرض</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>معلومات المتجر</h3>
+                    <p>أطياف - لمذاق لا يُنسى</p>
+                    <p>متخصصون في صناعة الآيس كريم العربي الأصيل بأجود المكونات الطبيعية</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>طرق التواصل</h3>
+                    <p><i class="fas fa-phone"></i> 0792767680</p>
+                    <p><i class="fab fa-whatsapp"></i> 0792767680</p>
+                    <p><i class="fas fa-envelope"></i> info@atiaf-icecream.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>مواعيد العمل</h3>
+                    <p>السبت إلى الخميس: 9 صباحاً - 11 مساءً</p>
+                    <p>الجمعة: 2 ظهراً - 12 منتصف الليل</p>
+                    <p>التوصيل متاح خلال جميع أوقات العمل</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; أطياف - Atiaf 2023</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        const cartIcon = document.getElementById('cartIcon');
+        const cartPopup = document.getElementById('cartPopup');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const continueShopping = document.getElementById('continueShopping');
+        const checkoutPage = document.getElementById('checkoutPage');
+        const checkoutItems = document.getElementById('checkoutItems');
+        const checkoutTotal = document.getElementById('checkoutTotal');
+        const checkoutForm = document.getElementById('checkoutForm');
+        const notification = document.getElementById('notification');
+        const themeToggle = document.getElementById('themeToggle');
+        
+        // Theme toggle functionality
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        
+        // Open cart popup
+        cartIcon.addEventListener('click', () => {
+            cartPopup.classList.add('active');
+        });
+        
+        // Close cart popup
+        closeCart.addEventListener('click', () => {
+            cartPopup.classList.remove('active');
+        });
+        
+        // Continue shopping button
+        continueShopping.addEventListener('click', () => {
+            cartPopup.classList.remove('active');
+        });
+        
+        // Size selector functionality
+        document.querySelectorAll('.size-selector').forEach(selector => {
+            const buttons = selector.querySelectorAll('.size-btn');
+            const addButton = selector.nextElementSibling.querySelector('.add-to-cart');
+            const priceElement = selector.nextElementSibling.querySelector('.price');
+            const productImg = selector.parentElement.previousElementSibling.querySelector('img');
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    buttons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    // Update price display
+                    const price = button.getAttribute('data-price');
+                    priceElement.textContent = `${price} دينار`;
+                    
+                    // Update add to cart button
+                    const size = button.getAttribute('data-size');
+                    const productName = selector.previousElementSibling.previousElementSibling.textContent;
+                    const baseId = addButton.getAttribute('data-id').split('-').slice(0, -1).join('-');
+                    
+                    addButton.setAttribute('data-id', `${baseId}-${size}`);
+                    addButton.setAttribute('data-name', `${productName} (${size})`);
+                    addButton.setAttribute('data-price', price);
+                    
+                    // Update product image
+                    const newImage = button.getAttribute('data-img');
+                    productImg.src = newImage;
+                    productImg.alt = `${productName} (${size})`;
+                });
+            });
+        });
+        
+        // Add to cart functionality using event delegation
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.classList.contains('add-to-cart')) {
+                const button = e.target;
+                const id = button.getAttribute('data-id');
+                const name = button.getAttribute('data-name');
+                const price = parseFloat(button.getAttribute('data-price'));
+                
+                // Check if product already in cart
+                const existingItem = cart.find(item => item.id === id);
+                
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({
+                        id,
+                        name,
+                        price,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                
+                // Show notification
+                notification.style.display = 'block';
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000);
+            }
+        });
+        
+        // Update cart display
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>السلة فارغة</p>';
+            } else {
+                cart.forEach(item => {
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">${item.price.toFixed(2)} دينار</div>
+                        </div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                        </div>
+                        <button class="remove-item" data-id="${item.id}">&times;</button>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+            }
+            
+            // Update cart total
+            const total = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            cartTotal.textContent = `${total.toFixed(2)} دينار`;
+            
+            // Add event listeners to quantity buttons
+            document.querySelectorAll('.increase').forEach(button => {
+                button.addEventListener('click', () => {
+                    const id = button.getAttribute('data-id');
+                    const item = cart.find(item => item.id === id);
+                    item.quantity++;
+                    updateCart();
+                });
+            });
+            
+            document.querySelectorAll('.decrease').forEach(button => {
+                button.addEventListener('click', () => {
+                    const id = button.getAttribute('data-id');
+                    const item = cart.find(item => item.id === id);
+                    if (item.quantity > 1) {
+                        item.quantity--;
+                    } else {
+                        cart = cart.filter(item => item.id !== id);
+                    }
+                    updateCart();
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', () => {
+                    const id = button.getAttribute('data-id');
+                    cart = cart.filter(item => item.id !== id);
+                    updateCart();
+                });
+            });
+        }
+        
+        // Checkout functionality
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('السلة فارغة. أضف منتجات أولاً');
+                return;
+            }
+            
+            // Hide cart popup and show checkout page
+            cartPopup.classList.remove('active');
+            
+            // Update checkout items
+            checkoutItems.innerHTML = '';
+            cart.forEach(item => {
+                const checkoutItem = document.createElement('div');
+                checkoutItem.className = 'checkout-item';
+                checkoutItem.innerHTML = `
+                    <span>${item.name} x ${item.quantity}</span>
+                    <span>${(item.price * item.quantity).toFixed(2)} دينار</span>
+                `;
+                checkoutItems.appendChild(checkoutItem);
+            });
+            
+            // Update checkout total
+            const total = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            checkoutTotal.textContent = `${total.toFixed(2)} دينار`;
+            
+            // Show checkout page
+            checkoutPage.style.display = 'block';
+            
+            // Scroll to checkout page
+            checkoutPage.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Form submission
+        checkoutForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const notes = document.getElementById('notes').value;
+            
+            // Create WhatsApp message
+            let message = `مرحباً، أريد طلب الآتي:\n\n`;
+            
+            cart.forEach(item => {
+                // إزالة "آيس كريم" من اسم المنتج في الرسالة
+                let productName = item.name.replace("آيس كريم ", "");
+                
+                // إظهار السعر للقطعة بدلاً من المجموع للكمية
+                message += `${productName} x ${item.quantity} - ${item.price.toFixed(2)} دينار\n`;
+            });
+            
+            const total = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            message += `\nالمجموع: ${total.toFixed(2)} دينار\n\n`;
+            message += `الاسم: ${name}\n`;
+            message += `الهاتف: ${phone}\n`;
+            message += `العنوان: ${address}\n`;
+            
+            if (notes) {
+                message += `ملاحظات: ${notes}\n`;
+            }
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Open WhatsApp
+            window.open(`https://wa.me/962792767680?text=${encodedMessage}`, '_blank');
+            
+            // Clear cart and form
+            cart = [];
+            updateCart();
+            checkoutForm.reset();
+            checkoutPage.style.display = 'none';
+            
+            // Show confirmation
+            alert('تم إرسال طلبك بنجاح! سيتم التواصل معك قريباً.');
+        });
+        
+        // Initialize cart
+        updateCart();
+    </script>
+</body>
+</html>
